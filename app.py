@@ -129,6 +129,49 @@ def show_all():
 
     print("\n\n")
 
+    # function for searching for karvand with id (3.search karvand (with id))
+def search_karvand_id():
+    global karvands
+    searched_id = input("Enter an id for searching a karvands: ")
+    if searched_id.isdecimal():
+        searched_id = int(searched_id)
+
+        for karvand in karvands :
+            if karvand[0]["id"] == searched_id : 
+                print(karvand)
+                return karvand
+            
+        print("The karvand was not found with that id !")
+        return 0
+    
+
+
+# function for searching fo karvand with name of skill (4.search karvand (with skill))
+
+def search_karvand_skill():
+    global karvands
+    Is_empty = 0
+    searched_skill = input("please enter one skill for searching : ")
+
+    for karvand_infos in karvands:
+        for skills_list in karvand_infos[1:]:
+            for skills_dict in skills_list:
+                if skills_dict:
+                    # print(skills_dict)
+                    if searched_skill.lower() == skills_dict["skills"].lower():
+                        print("\n\n")
+                        print(karvand_infos)
+                        Is_empty = 1
+                        break
+        
+    
+    
+    if Is_empty == 0:
+           print("karvand was not found with that skill")  
+
+
+
+
 # THE ***MAIN CODE***
 
 check_file_exist()
@@ -153,9 +196,9 @@ while oprator:= input(msg):
         case '2':
             show_all()
         case '3':
-            pass
+            search_karvand_id()
         case '4':
-            pass
+            search_karvand_skill()
         case '5':
             pass
         case '6':
