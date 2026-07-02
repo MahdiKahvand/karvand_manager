@@ -3,12 +3,18 @@ import json
 
 DATA_DIR = "data"
 DATA_PATH = os.path.join(DATA_DIR, "karvands.json")
-
-
+REPORT_DIR = "data"
+REPORT_PATH = os.path.join(REPORT_DIR, "report.json")
+#globals variables
 course = {}
 karvands = []
 id = 0
+# function for finding last id
 
+def find_id():
+    global course
+    id = len(karvands)
+    return id 
 
 # Folder and File Intialization
 def creat_folder():
@@ -27,8 +33,6 @@ def creat_file():
 
 # Checking Folder and File are exist or not(so creat them)
 
-
-
 def check_file_exist():
     global course
     global karvands
@@ -44,6 +48,10 @@ def check_file_exist():
         with open(DATA_PATH, 'r') as fp:
             course =json.load(fp)
         karvands = course["karvands"]
+
+
+        id = find_id()
+        
 
 # function for save file
 
@@ -116,6 +124,7 @@ def add_karvands():
     course["karvands"] = karvands
     save_karvand()
 
+
 # show all karvands (2.show all karvands)
 
 def show_all():
@@ -129,9 +138,11 @@ def show_all():
 
     print("\n\n")
 
-    # function for searching for karvand with id (3.search karvand (with id))
+
+# function for searching for karvand with id (3.search karvand (with id))
 def search_karvand_id():
     global karvands
+
     searched_id = input("Enter an id for searching a karvands: ")
     if searched_id.isdecimal():
         searched_id = int(searched_id)
@@ -144,8 +155,7 @@ def search_karvand_id():
         print("The karvand was not found with that id !")
         return 0
     
-
-
+        
 # function for searching fo karvand with name of skill (4.search karvand (with skill))
 
 def search_karvand_skill():
@@ -171,6 +181,115 @@ def search_karvand_skill():
 
 
 
+
+# function for editting karvands (5.edit karvand)
+def edit_karvand():
+    global course
+    global karvands
+    
+    if edited_karvand := search_karvand_id():
+        while object := input("pleas Enter an object to edit: "):
+            match object.lower():
+
+                case 'email':
+                    index = karvands.index(edited_karvand)
+                    edited_karvand[0]["email"] = input("Enter one new email: ")
+                    karvands[index] = edited_karvand
+                    course["karvands"] = karvands
+                    save_karvand()
+                    break
+                case 'city':
+                    index = karvands.index(edited_karvand)
+                    edited_karvand[0]["city"] = input("Enter one new city: ")
+                    karvands[index] = edited_karvand
+                    course["karvands"] = karvands
+                    save_karvand()
+                    break
+                case"degree":
+                    index = karvands.index(edited_karvand)
+                    edited_karvand[0]["education"]["degree"] = input("Enter one new degree: ")
+                    karvands[index] = edited_karvand
+                    course["karvands"] = karvands
+                    save_karvand()
+                    break
+                case"field":
+                    index = karvands.index(edited_karvand)
+                    edited_karvand[0]["education"]["field"] = input("Enter one new field: ")
+                    karvands[index] = edited_karvand
+                    course["karvands"] = karvands
+                    save_karvand()
+                    break
+                case _:
+                    print("your object was not FOUND! sorry.")
+   
+
+# function for removing a karvand  (6.delete karvand)              
+
+def delete_karvand():
+    global course
+    global karvands
+
+    if deleted_karvand := search_karvand_id():
+        karvands.remove(deleted_karvand)
+        course["karvands"] = karvands
+        save_karvand()
+        print("The above karvand was deleted!")
+
+
+
+
+# function for make report (7.general report)
+
+def report_general():
+    global karvands
+    karvands_num = 0
+    total_skills = 0
+    skill_scores = 0
+    city_list = []
+    skill_list = []
+
+
+    karvands_num = len(karvands)
+    if karvands_num == 0 :
+        print("there is no karvand!!!!")
+        return
+    
+
+    for karvand_infos in karvands:
+        if (len(karvand_infos) >= 1) :
+
+            city_list.append(karvand_infos[0]["city"])
+
+            for skills_list in karvand_infos[1:]:
+                if (len(skills_list)>= 1):
+                    for skills_dict in skills_list:
+
+                        total_skills += 1 
+                        skill_list.append(skills_dict["skills"])
+                        skill_scores += skills_dict["score"]
+
+
+
+    if skill_list:
+        skill_set = set(skill_list)
+        slill_avrage = skill_scores / total_skills
+
+        print("\n\n\n")
+        print(f"total_karvands : {karvands_num}")
+        print(f"total_skills : {total_skills}")
+        print(f"average_skill_score : {slill_avrage}")
+        print(f"cities : {city_list}")
+        print(f"unique_skills : {skill_set}")
+
+
+        report = {"total_karvands : " : karvands_num ,"total_skills : " :  total_skills ,"average_skill_score : " : slill_avrage,"cities is : " : city_list,"unique_skills : " : list(skill_set)}
+        
+        with open(REPORT_PATH, 'w') as fp:
+            json.dump(report,fp)       
+    else:
+        print("there is NO data about skill!!!! ")
+
+  
 
 # THE ***MAIN CODE***
 
@@ -200,11 +319,11 @@ while oprator:= input(msg):
         case '4':
             search_karvand_skill()
         case '5':
-            pass
+            edit_karvand()
         case '6':
-            pass
+            delete_karvand()
         case '7':
-            pass
+            report_general()
         case '8':
             break
         case _  :
