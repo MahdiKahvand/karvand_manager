@@ -29,7 +29,7 @@ def creat_file():
                         },
                 }
     with open(DATA_PATH, 'w') as fp:
-        json.dump(course,fp)
+        json.dump(course,fp,indent=4)
 
 # Checking Folder and File are exist or not(so creat them)
 
@@ -57,7 +57,7 @@ def check_file_exist():
 
 def save_karvand():
     with open(DATA_PATH, 'w') as fp:
-        json.dump(course, fp)
+        json.dump(course, fp,indent=2)
 
 
 # function for gathering education (subfunction from add_karvand)
@@ -188,7 +188,7 @@ def edit_karvand():
     global karvands
     
     if edited_karvand := search_karvand_id():
-        while object := input("pleas Enter an object to edit: "):
+        while object := input("pleas Enter an object to edit (email , city ,degree ,field )): "):
             match object.lower():
 
                 case 'email':
@@ -285,7 +285,7 @@ def report_general():
         report = {"total_karvands : " : karvands_num ,"total_skills : " :  total_skills ,"average_skill_score : " : slill_avrage,"cities is : " : city_list,"unique_skills : " : list(skill_set)}
         
         with open(REPORT_PATH, 'w') as fp:
-            json.dump(report,fp)       
+            json.dump(report,fp , indent=4)       
     else:
         print("there is NO data about skill!!!! ")
 
